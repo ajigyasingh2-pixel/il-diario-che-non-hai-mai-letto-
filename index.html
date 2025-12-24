@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Il Diario che Non Hai Mai Letto</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  height:100vh;
+  background:linear-gradient(to bottom,#1a1226,#09050f);
+  font-family:'Georgia','Times New Roman',serif;
+  color:#f6f3f8;
+  overflow:hidden;
+}
+
+/* mobile smooth */
+html{scroll-behavior:smooth}
+}
+
+/* mobile smooth */
+html{scroll-behavior:smooth}
+}
+
+.container{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  text-align:center;
+}
+
+h1{
+  font-size:1.6rem;
+  margin-bottom:12px;
+  opacity:0;
+  animation:fadeIn 2s forwards;
+}
+
+p{
+  font-size:1.05rem;
+  line-height:1.7;
+  max-width:640px;
+  opacity:0;
+  animation:fadeIn 2.5s forwards;
+}
+
+.menu{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+button{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.35);
+  color:#fff;
+  padding:14px 18px;
+  border-radius:18px;
+  font-size:0.95rem;
+  cursor:pointer;
+  transition:transform .25s, background .25s, box-shadow .25s;
+}
+button:active{transform:scale(0.95)}
+button:hover{background:rgba(255,255,255,0.14);box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+button:active{transform:scale(0.95)}
+button:hover{background:rgba(255,255,255,0.14);box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+button:active{transform:scale(0.96)}
+button:hover{background:rgba(255,255,255,0.14)}
+
+.locked{opacity:0.4}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.page{
+  display:none;
+  animation:pageIn 1.2s ease forwards;
+}
+
+@keyframes pageIn{
+  from{opacity:0;transform:scale(0.97) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.page.active{display:block}
+
+@keyframes pageIn{
+  from{opacity:0;transform:scale(0.97) translateY(10px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+
+.page.active{display:block}
+
+.page.active{display:block}
+
+input{
+  background:none;
+  border:none;
+  border-bottom:1px solid rgba(255,255,255,0.4);
+  color:#fff;
+  font-size:1rem;
+  padding:8px;
+  width:100%;
+  max-width:260px;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="home">
+  <h1>Il diario che non hai mai letto</h1>
+  <p>Non è fatto per essere sfogliato in fretta.
+  Alcune pagine si aprono solo se resti.</p>
+  <div class="menu">
+    <button onclick="openPage(1)">Una pagina strappata</button>
+    <button onclick="openPage(2)">Una frase incompleta</button>
+    <button onclick="openPage(3)">Un piccolo ricordo</button>
+    <button class="locked" id="finalBtn">L’ultima pagina</button>
+  </div>
+</div>
+
+<div class="container page" id="p1">
+  <p>Questa pagina era piegata.
+Come se qualcuno l'avesse riletta troppe volte.</p>
+  <button onclick="complete(1)">Chiudi la pagina</button>
+</div>
+
+<div class="container page" id="p2">
+  <p>Completa la frase:
+
+"Mi manchi anche quando ___________."</p>
+  <input id="fill" placeholder="scrivi qui">
+  <button onclick="complete(2)">Continua</button>
+</div>
+
+<div class="container page" id="p3">
+  <p>Trattieni il dito sullo schermo
+per qualche secondo.</p>
+  <button onmousedown="hold()" ontouchstart="hold()">Tieni premuto</button>
+</div>
+
+<div class="container page" id="final">
+  <p style="font-size:1.2rem">
+Sei arrivata fin qui.
+
+E allora forse posso dirtelo:
+
+<strong>non sei una parte bella della mia vita.
+Sei il motivo per cui alcune notti non vogliono finire.</strong>
+  </p>
+</div>
+
+<script>
+let done=[false,false,false];
+let timer;
+
+function openPage(n){
+  document.getElementById('home').style.display='none';
+  document.getElementById('p'+n).classList.add('active');
+}
+
+function complete(n){
+  done[n-1]=true;
+  back();
+}
+
+function back(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('home').style.display='flex';
+  if(done.every(v=>v)){
+    const f=document.getElementById('finalBtn');
+    f.classList.remove('locked');
+    f.onclick=()=>{document.getElementById('home').style.display='none';document.getElementById('final').classList.add('active')};
+  }
+}
+
+function hold(){
+  timer=setTimeout(()=>{complete(3)},2500);
+}
+</script>
+</body>
+</html>
